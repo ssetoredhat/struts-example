@@ -85,7 +85,8 @@
                                 </feature-pack>
                             </feature-packs>
                             <layers>
-                                <layer>datasources-web-server</layer>
+                                <layer>jsf</layer>
+                                <layer>h2-default-datasource</layer>
                             </layers>
                         </configuration>
                         <executions>
@@ -122,7 +123,8 @@
                                 </feature-pack>
                             </feature-packs>
                             <layers>
-                                <layer>datasources-web-server</layer>
+                                <layer>jsf</layer>
+                                <layer>h2-default-datasource</layer>
                             </layers>
                             <bootable-jar>true</bootable-jar>
                         </configuration>
