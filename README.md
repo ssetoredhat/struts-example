@@ -1,131 +1,112 @@
-# Struts 1.3.10 サンプルアプリケーション
+# JSF Sample Application for JBoss EAP 8.1
 
-JBoss EAP 6.4上で動作するStruts 1.3.10を使用したユーザー登録アプリケーションです。
+This is a sample Jakarta Faces (JSF) 4.0 application that runs on JBoss EAP 8.1 and can be packaged as a bootable JAR.
 
-## 機能
+## Migration from Struts to JSF
 
-- ユーザー登録フォーム
-- サーバーサイドバリデーション
-- エラーメッセージ表示
-- 国際化対応（日本語）
-- Struts 1.3.10のベストプラクティス実装
+This application was migrated from Struts 1.2.9 to Jakarta Faces 4.0 (JSF) to be compatible with JBoss EAP 8.1.
 
-## プロジェクト構成
+### Key Changes
 
-```
-struts-sample/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/example/struts/
-│   │   │       ├── action/
-│   │   │       │   └── UserAction.java         # ユーザー登録Action
-│   │   │       └── form/
-│   │   │           └── UserForm.java           # ユーザー登録Form
-│   │   ├── resources/
-│   │   │   └── ApplicationResources.properties # メッセージリソース
-│   │   └── webapp/
-│   │       ├── WEB-INF/
-│   │       │   ├── web.xml                     # Web設定
-│   │       │   └── struts-config.xml           # Struts設定
-│   │       ├── index.jsp                        # トップページ
-│   │       ├── register.jsp                     # 登録フォーム
-│   │       └── success.jsp                      # 登録完了ページ
-└── pom.xml                                      # Maven設定
-```
+- **Framework**: Migrated from Struts 1.2.9 to Jakarta Faces 4.0
+- **Java Version**: Updated from Java 8 to Java 21
+- **Jakarta EE**: Updated to Jakarta EE 10 specifications
+- **View Technology**: Converted JSP to Facelets (XHTML)
+- **Managed Beans**: Using CDI @Named beans instead of Struts Actions
+- **Validation**: Using Jakarta Bean Validation instead of Struts validation
 
-## ビルド方法
+## Prerequisites
+
+- JDK 21 or later
+- Maven 3.8 or later
+- Access to Red Hat Maven repositories (for EAP artifacts)
+
+## Building the Application
+
+### Standard WAR build
 
 ```bash
 mvn clean package
 ```
 
-ビルド成功後、`target/struts-sample.war`が生成されます。
+This creates `target/jsf-sample.war`
 
-## デプロイ方法
+### Bootable JAR build
 
-### JBoss EAP 6.4へのデプロイ
-
-1. JBoss EAP 6.4が起動していることを確認
-2. WARファイルをデプロイメントディレクトリにコピー:
+To build as a bootable JAR that includes the JBoss EAP server:
 
 ```bash
-cp target/struts-sample.war $JBOSS_HOME/standalone/deployments/
+mvn clean package -Pbootable-jar
 ```
 
-または、Maven JBoss ASプラグインを使用:
+This creates `target/jsf-sample-bootable.jar`
+
+### Provisioned server build
+
+To provision a server with your application:
 
 ```bash
-mvn jboss-as:deploy
+mvn clean package -Pprovisioned-server
 ```
 
-## アクセス方法
+## Running the Application
 
-デプロイ後、以下のURLにアクセスします:
+### Bootable JAR
 
-```
-http://localhost:8080/struts-sample/
-```
-
-## 動作確認
-
-1. トップページにアクセス
-2. 「ユーザー登録」リンクをクリック
-3. フォームに情報を入力:
-   - ユーザー名: 3文字以上
-   - メールアドレス: 有効なメール形式
-   - パスワード: 6文字以上
-   - パスワード（確認）: パスワードと一致
-4. 「登録」ボタンをクリック
-5. 登録完了ページが表示されることを確認
-
-## バリデーションルール
-
-- **ユーザー名**: 必須、3文字以上
-- **メールアドレス**: 必須、正しいメール形式
-- **パスワード**: 必須、6文字以上
-- **パスワード（確認）**: 必須、パスワードと一致
-
-## 技術スタック
-
-- **Java**: 1.7+
-- **Struts**: 1.3.10
-- **Servlet API**: 3.0.1
-- **JSP API**: 2.2
-- **ビルドツール**: Maven 3+
-- **アプリケーションサーバー**: JBoss EAP 6.4
-
-## Struts 1.3.10の主要コンポーネント
-
-### ActionForm
-`UserForm.java`でユーザー入力を受け取り、`validate()`メソッドでバリデーションを実行します。
-
-### Action
-`UserAction.java`でビジネスロジックを処理し、適切なビューにフォワードします。
-
-### struts-config.xml
-ActionとFormBeanのマッピング、フォワード設定を定義します。
-
-### JSPタグライブラリ
-- `html:form` - Strutsフォームタグ
-- `html:text` - テキスト入力フィールド
-- `html:password` - パスワード入力フィールド
-- `html:errors` - エラーメッセージ表示
-- `bean:message` - 国際化メッセージ表示
-
-## 開発環境
+Run the bootable JAR directly:
 
 ```bash
-# ビルド
-mvn clean install
-
-# テストのみ実行
-mvn test
-
-# ローカルサーバーで実行（Tomcatプラグイン使用の場合）
-mvn tomcat7:run
+java -jar target/jsf-sample-bootable.jar
 ```
 
-## ライセンス
+The application will be available at: http://localhost:8080/
 
-このサンプルアプリケーションは学習目的で作成されています。
+### Traditional Deployment
+
+Deploy the WAR file to a JBoss EAP 8.1 server:
+
+```bash
+cp target/jsf-sample.war $JBOSS_HOME/standalone/deployments/
+```
+
+Or use the WildFly Maven plugin:
+
+```bash
+mvn wildfly:deploy
+```
+
+## Application Features
+
+- User registration form with validation
+- Jakarta Faces 4.0 (JSF) with Facelets
+- CDI (Contexts and Dependency Injection)
+- Jakarta Bean Validation
+- Modern Jakarta EE 10 specifications
+
+## Project Structure
+
+```
+src/main/java/com/example/jsf/bean/
+  └── UserBean.java                 # JSF Managed Bean with CDI
+
+src/main/webapp/
+  ├── index.xhtml                   # Home page
+  ├── register.xhtml                # User registration form
+  ├── success.xhtml                 # Registration success page
+  └── WEB-INF/
+      ├── web.xml                   # Web application descriptor
+      └── beans.xml                 # CDI configuration
+```
+
+## Technology Stack
+
+- Jakarta EE 10
+- Jakarta Faces 4.0 (JSF)
+- Jakarta CDI 4.0
+- Jakarta Bean Validation 3.0
+- JBoss EAP 8.1
+- Java 21
+
+## License
+
+This is a sample application for demonstration purposes.

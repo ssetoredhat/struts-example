@@ -1,11 +1,10 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib uri="http://struts.apache.org/tags-html" prefix="html" %>
-<%@ taglib uri="http://struts.apache.org/tags-bean" prefix="bean" %>
 <!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>登録完了 - Struts Sample</title>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <meta charset="UTF-8"/>
+    <title>登録完了 - JSF Sample</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -71,28 +70,28 @@
             margin-bottom: 20px;
         }
     </style>
-</head>
-<body>
+</h:head>
+<h:body>
     <div class="container">
         <div class="icon">✓</div>
         <h1>登録完了</h1>
 
         <div class="success-message">
-            <bean:message key="message.registration.success"/>
+            <p>ユーザー登録が正常に完了しました!</p>
         </div>
 
         <div class="user-info">
             <h3>登録情報</h3>
-            <p><strong>ユーザー名:</strong> <%= request.getAttribute("registeredUser") %></p>
-            <p><strong>メールアドレス:</strong> <%= request.getAttribute("registeredEmail") %></p>
+            <p><strong>ユーザー名:</strong> #{userBean.registeredUser}</p>
+            <p><strong>メールアドレス:</strong> #{userBean.registeredEmail}</p>
         </div>
 
-        <p>ユーザー登録が正常に完了しました。登録いただきありがとうございます。</p>
+        <p>登録いただきありがとうございます。</p>
 
         <div class="action-links">
-            <html:link action="/">トップページへ</html:link>
-            <html:link action="/registerForm">新規登録</html:link>
+            <h:link outcome="index" value="トップページへ"/>
+            <h:link outcome="register" value="新規登録"/>
         </div>
     </div>
-</body>
+</h:body>
 </html>

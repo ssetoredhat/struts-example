@@ -1,11 +1,10 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib uri="http://struts.apache.org/tags-html" prefix="html" %>
-<%@ taglib uri="http://struts.apache.org/tags-bean" prefix="bean" %>
 <!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>ユーザー登録 - Struts Sample</title>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <meta charset="UTF-8"/>
+    <title>ユーザー登録 - JSF Sample</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -45,15 +44,8 @@
         }
         .error {
             color: #dc3545;
-            background-color: #f8d7da;
-            border: 1px solid #f5c6cb;
-            padding: 10px;
-            border-radius: 4px;
-            margin-bottom: 15px;
-        }
-        .error ul {
-            margin: 0;
-            padding-left: 20px;
+            font-size: 0.9em;
+            margin-top: 5px;
         }
         .button-group {
             margin-top: 20px;
@@ -87,42 +79,43 @@
             text-decoration: underline;
         }
     </style>
-</head>
-<body>
+</h:head>
+<h:body>
     <div class="container">
         <h1>ユーザー登録</h1>
 
-        <!-- エラーメッセージの表示 -->
-        <html:errors/>
-
-        <html:form action="/register" focus="username">
+        <h:form>
             <div class="form-group">
-                <label for="username"><bean:message key="label.username"/>:</label>
-                <html:text property="username" styleId="username"/>
+                <label for="username">ユーザー名:</label>
+                <h:inputText id="username" value="#{userBean.username}" required="true"/>
+                <h:message for="username" styleClass="error"/>
             </div>
 
             <div class="form-group">
-                <label for="email"><bean:message key="label.email"/>:</label>
-                <html:text property="email" styleId="email"/>
+                <label for="email">メールアドレス:</label>
+                <h:inputText id="email" value="#{userBean.email}" required="true"/>
+                <h:message for="email" styleClass="error"/>
             </div>
 
             <div class="form-group">
-                <label for="password"><bean:message key="label.password"/>:</label>
-                <html:password property="password" styleId="password" redisplay="false"/>
+                <label for="password">パスワード:</label>
+                <h:inputSecret id="password" value="#{userBean.password}" required="true" redisplay="false"/>
+                <h:message for="password" styleClass="error"/>
             </div>
 
             <div class="form-group">
-                <label for="confirmPassword"><bean:message key="label.confirmPassword"/>:</label>
-                <html:password property="confirmPassword" styleId="confirmPassword" redisplay="false"/>
+                <label for="confirmPassword">パスワード確認:</label>
+                <h:inputSecret id="confirmPassword" value="#{userBean.confirmPassword}" required="true" redisplay="false"/>
+                <h:message for="confirmPassword" styleClass="error"/>
             </div>
 
             <div class="button-group">
-                <html:submit><bean:message key="label.submit"/></html:submit>
-                <html:reset><bean:message key="label.reset"/></html:reset>
+                <h:commandButton value="登録" action="#{userBean.register}"/>
+                <h:commandButton value="リセット" action="#{userBean.reset}" immediate="true"/>
             </div>
-        </html:form>
+        </h:form>
 
-        <html:link action="/" styleClass="back-link">← トップページに戻る</html:link>
+        <h:link outcome="index" styleClass="back-link" value="← トップページに戻る"/>
     </div>
-</body>
+</h:body>
 </html>
