@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+    "http://struts.apache.org/dtds/struts-config_1_3.dtd">
+
+<struts-config>
+
+    <!-- Form Bean定義 -->
+    <form-beans>
+        <form-bean name="userForm" type="com.example.struts.form.UserForm"/>
+    </form-beans>
+
+    <!-- Action Mapping定義 -->
+    <action-mappings>
+        <!-- ユーザー登録フォーム表示 -->
+        <action path="/registerForm"
+                type="org.apache.struts.actions.ForwardAction"
+                parameter="/register.jsp"/>
+
+        <!-- ユーザー登録処理 -->
+        <action path="/register"
+                type="com.example.struts.action.UserAction"
+                name="userForm"
+                scope="request"
+                validate="true"
+                input="/register.jsp">
+            <forward name="success" path="/success.jsp"/>
+        </action>
+    </action-mappings>
+
+    <!-- メッセージリソース -->
+    <message-resources parameter="ApplicationResources"/>
+
+</struts-config>
