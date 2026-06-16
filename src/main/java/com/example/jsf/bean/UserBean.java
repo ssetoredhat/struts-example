@@ -84,12 +84,4 @@ public class UserBean {
 
         return "success?faces-redirect=true";
     }
-
-    public String reset() {
-        this.username = null;
-        this.email = null;
-        this.password = null;
-        this.confirmPassword = null;
-        return null;
-    }
 }
